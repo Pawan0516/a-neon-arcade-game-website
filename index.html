@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== DISCLAIMER =====
+       Demo arcade site for learning. Feel free to reuse/modify.
+       Built with plain HTML/CSS/JS — no frameworks.
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeonArcade • by Pawan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Glow grid background -->
+  <div class="bg-grid"></div>
+
+  <!-- Header / Nav -->
+  <header class="nav">
+    <div class="brand">🎮 Neon<span>Arcade</span></div>
+    <nav>
+      <button class="nav-btn" data-target="home">Home</button>
+      <button class="nav-btn" data-target="reaction">Reaction</button>
+      <button class="nav-btn" data-target="memory">Memory</button>
+      <button class="nav-btn" data-target="aim">Aim Trainer</button>
+      <button id="helpBtn">How to Play</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="view active">
+    <div class="hero-card">
+      <h1>Arcade vibes for the <span>AI&DS</span> kid</h1>
+      <p>Fast fingers. Sharp memory. God-aim. Prove it.</p>
+      <div class="cta">
+        <a href="#reaction" class="btn neon">Start with Reaction</a>
+        <a href="#memory" class="btn ghost">Try Memory</a>
+      </div>
+      <div class="badges">
+        <div class="badge">⚡ Smooth Animations</div>
+        <div class="badge">🧠 Pure JS Logic</div>
+        <div class="badge">🕹️ Mobile Friendly</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game: Reaction Speed -->
+  <section id="reaction" class="view">
+    <h2>⚡ Reaction Speed Test</h2>
+    <p class="sub">Wait for green. Then click ASAP. Don’t false start.</p>
+    <div class="react-box" id="reactBox">Wait…</div>
+    <div class="panel">
+      <button class="btn neon" id="reactStart">Start</button>
+      <div class="stat">Last: <span id="reactLast">—</span> ms</div>
+      <div class="stat">Best: <span id="reactBest">—</span> ms</div>
+    </div>
+  </section>
+
+  <!-- Game: Memory Match -->
+  <section id="memory" class="view">
+    <h2>🧠 Memory Match (4×4)</h2>
+    <p class="sub">Flip, remember, pair ‘em up. Lowest moves = flex.</p>
+    <div class="panel">
+      <button class="btn neon" id="memNew">New Game</button>
+      <div class="stat">Moves: <span id="memMoves">0</span></div>
+      <div class="stat">Time: <span id="memTime">0.0</span>s</div>
+      <div class="stat">Best: <span id="memBest">—</span></div>
+    </div>
+    <div class="grid" id="memGrid" aria-label="Memory grid"></div>
+  </section>
+
+  <!-- Game: Aim Trainer -->
+  <section id="aim" class="view">
+    <h2>🎯 Aim Trainer (30s)</h2>
+    <p class="sub">Click the targets. Misses don’t count, time does.</p>
+    <div class="panel">
+      <button class="btn neon" id="aimStart">Start</button>
+      <div class="stat">Score: <span id="aimScore">0</span></div>
+      <div class="stat">Time: <span id="aimTime">30</span>s</div>
+      <div class="stat">Best: <span id="aimBest">0</span></div>
+    </div>
+    <div class="arena" id="aimArena" aria-label="Aim arena"></div>
+  </section>
+
+  <!-- Modal: How to play -->
+  <dialog id="howto">
+    <h3>How to Play</h3>
+    <ul>
+      <li><b>Reaction:</b> Press Start → wait for green → click fast. Early click = fail.</li>
+      <li><b>Memory:</b> Flip two. Match pairs. Finish with fewer moves & faster time.</li>
+      <li><b>Aim:</b> 30 seconds. Click the circles. Smaller = more points.</li>
+    </ul>
+    <button class="btn ghost" id="closeHowto">Close</button>
+  </dialog>
+
+  <footer>
+    <p>© 2025 NeonArcade • handcrafted by Pawan • HTML/CSS/JS only</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
